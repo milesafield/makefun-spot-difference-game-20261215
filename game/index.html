@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雙畫偵探社 · Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span class="lens lens-a"></span><span class="lens lens-b"></span></div>
+      <div>
+        <h1>雙畫偵探社</h1>
+        <p>SPOT THE DIFFERENCE · 左右兩幅畫，找出所有不同之處</p>
+      </div>
+    </div>
+    <div id="top-actions">
+      <button id="btn-sound" class="chip-btn" type="button">音效：開</button>
+      <button id="btn-menu" class="chip-btn" type="button">選關</button>
+    </div>
+  </header>
+
+  <section id="screen-menu" class="screen">
+    <div id="menu-hero">
+      <h2>五幅風景，三十四處破綻</h2>
+      <p>每關左右各有一幅幾乎相同的畫。點擊任一幅圖中不同的地方即可標記；點錯會扣分並加時。提示有限，眼睛才是主角。</p>
+      <div id="menu-stats"></div>
+    </div>
+    <div id="level-grid"></div>
+    <p id="menu-foot">操作：滑鼠點擊標記差異 · H 提示 · R 重玩本關 · Esc 回選關</p>
+  </section>
+
+  <section id="screen-play" class="screen hidden">
+    <div id="hud">
+      <div class="hud-box hud-level">
+        <span id="hud-level-name">第 1 關</span>
+        <span id="hud-level-sub">海邊燈塔</span>
+      </div>
+      <div class="hud-box hud-remaining">
+        <span class="hud-label">還剩 DIFFERENCES LEFT</span>
+        <span id="hud-remaining">5</span>
+        <span id="hud-found">已找到 0 / 5</span>
+      </div>
+      <div id="hud-dots" aria-label="差異進度"></div>
+      <div class="hud-box"><span class="hud-label">時間</span><span id="hud-time" class="hud-value">00:00</span></div>
+      <div class="hud-box"><span class="hud-label">分數</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">失誤</span><span id="hud-miss" class="hud-value">0</span></div>
+      <button id="btn-hint" class="action-btn hint" type="button">提示 <span id="hint-count">×3</span></button>
+      <button id="btn-restart" class="action-btn" type="button">重玩</button>
+    </div>
+
+    <div id="boards">
+      <figure class="board-wrap">
+        <figcaption><span class="tag tag-a">原圖</span> 左邊這幅是基準</figcaption>
+        <canvas id="board-left" width="640" height="480"></canvas>
+      </figure>
+      <div id="vs-badge" aria-hidden="true">VS</div>
+      <figure class="board-wrap">
+        <figcaption><span class="tag tag-b">對照圖</span> 點出和左邊不一樣的地方</figcaption>
+        <canvas id="board-right" width="640" height="480"></canvas>
+      </figure>
+    </div>
+    <div id="toast" role="status"></div>
+  </section>
+
+  <section id="screen-clear" class="screen hidden">
+    <div id="clear-card">
+      <p id="clear-kicker">CASE CLOSED · 結案</p>
+      <h2 id="clear-title">全部找到了！</h2>
+      <div id="clear-stars" aria-label="星級評價"></div>
+      <div id="clear-rows"></div>
+      <div id="clear-diff-list"></div>
+      <div id="clear-actions">
+        <button id="btn-next" class="action-btn primary" type="button">下一關</button>
+        <button id="btn-replay" class="action-btn" type="button">再玩一次</button>
+        <button id="btn-clear-menu" class="action-btn" type="button">回選關</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="src/audio.js"></script>
+<script src="src/paint.js"></script>
+<script src="src/scenes-a.js"></script>
+<script src="src/scenes-b.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
